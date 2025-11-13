@@ -1,11 +1,12 @@
 <?php
 
 use App\Http\Controllers\Admin\LaporanController;
-use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\ProfilController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DatalansiaController;
 use App\Http\Controllers\Admin\DataperawatController;
-use App\Http\Controllers\Middleware\LaporanController as MiddlewareLaporanController;
+use App\Http\Controllers\NotifikasiController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -23,9 +24,18 @@ Route::controller(AuthController::class)->group(function () {
 Route::middleware(['auth'])->group(function () {
 Route::get('/admin/dashboard', [DashboardController::class, 'dashboard'])->name('admin.dashboard');
 
-// Laporan
-Route::get('/laporan/pemasukan', [MiddlewareLaporanController::class, 'pemasukan'])->name('laporan.pemasukan');
-Route::get('/laporan/pengeluaran', [MiddlewareLaporanController::class, 'pengeluaran'])->name('laporan.pengeluaran');
+// profil
+Route::get('/admin/profil/edit', [ProfilController::class, 'edit'])->name('admin.profil.edit');
+Route::post('/admin/profil/update', [ProfilController::class, 'update'])->name('admin.profil.update');
+
+//notifikasi
+Route::get('/notifikasi', [NotifikasiController::class, 'index'])->name('notifikasi.index');
+Route::post('/notifikasi/mark-as-read', [NotifikasiController::class, 'markAsRead'])->name('notifikasi.read');
+
+// Keuangan
+Route::get('/keuangan/laporanpemasukan', [LaporanController::class, 'laporanpemasukan'])->name('admin.keuangan.laporanpemasukan');
+Route::get('/keuangan/laporanpengeluaran', [LaporanController::class, 'laporanpengeluaran'])->name('admin.keuangan.laporanpengeluaran');
+Route::get('/keuangan/grafikkeseluruhan', [LaporanController::class, 'grafikKeseluruhan'])->name('admin.keuangan.grafikkeseluruhan');
 
 // data lansia (admin)
 Route::get('/datalansia', [DatalansiaController::class, 'index'])->name('admin.datalansia.index');
@@ -43,6 +53,3 @@ Route::post('/dataperawat/store', [DataperawatController::class, 'store'])->name
 Route::get('/dataperawat/edit/{id}', [DataperawatController::class, 'edit'])->name('admin.dataperawat.edit');
 Route::post('/dataperawat/update/{id}', [DataperawatController::class, 'update'])->name('admin.dataperawat.update');
 Route::get('/dataperawat/hapus/{id}', [DataperawatController::class, 'destroy'])->name('admin.dataperawat.destroy');
-
-
-

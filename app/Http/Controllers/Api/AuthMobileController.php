@@ -90,4 +90,42 @@ class AuthMobileController extends Controller
     {
         return response()->json($request->user());
     }
+
+    public function loginWithGoogle(Request $request)
+{
+    $request->validate([
+        'firebase_uid' => 'required|string',
+        'name' => 'nullable|string',
+        'email' => 'nullable|email',
+        'profile_photo' => 'nullable|string',
+    ]);
+
+    // Cek apakah user sudah pernah ada
+    $user = User::where('firebase_uid', $request->firebase_uid)->first();
+
+    if (!$user) {
+        // Jika belum ada, buat user baru
+        $user = User::create([
+            'firebase_uid' => $request->firebase_uid,
+            'name' => $request->name ?? 'Pengguna Baru',
+            'email' => $request->email,
+            'profile_photo' => $request->profile_photo,
+            'role' => 'keluarga', // default role
+            'password' => Hash::make(uniqid()), // isi random biar nggak null
+            'no_telepon' => '-',
+            'alamat' => '-',
+        ]);
+    }
+
+    // Buat Sanctum token
+    $token = $user->createToken('auth_token')->plainTextToken;
+
+    return response()->json([
+        'message' => 'Login via Google berhasil',
+        'user' => $user,
+        'access_token' => $token,
+        'token_type' => 'Bearer',
+    ]);
+}
+
 }

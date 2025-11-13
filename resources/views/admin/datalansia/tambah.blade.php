@@ -8,16 +8,16 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary-color: #8B7355; /* Coklat susu utama */
-            --secondary-color: #A67B5B; /* Coklat susu lebih terang */
-            --accent-color: #D7CCC8; /* Coklat susu sangat terang */
-            --dark-brown: #5D4037; /* Coklat tua untuk kontras */
-            --light-bg: #FAF3E0; /* Cream sangat terang */
-            --text-dark: #4E342E; /* Coklat tua untuk teks */
-            --text-light: #8D6E63; /* Coklat medium untuk teks sekunder */
-            --success-color: #7CB342; /* Hijau yang cocok dengan tema */
-            --warning-color: #FFB74D; /* Oranye yang cocok dengan tema */
-            --info-color: #4DB6AC; /* Biru kehijauan yang cocok */
+            --primary-color: #8B7355;
+            --secondary-color: #A67B5B;
+            --accent-color: #D7CCC8;
+            --dark-brown: #5D4037;
+            --light-bg: #FAF3E0;
+            --text-dark: #4E342E;
+            --text-light: #8D6E63;
+            --success-color: #7CB342;
+            --warning-color: #FFB74D;
+            --info-color: #4DB6AC;
             --card-shadow: 0 4px 6px rgba(139, 115, 85, 0.1);
             --hover-shadow: 0 8px 15px rgba(139, 115, 85, 0.15);
         }
@@ -28,6 +28,8 @@
             color: var(--text-dark);
             min-height: 100vh;
             transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
         }
 
         /* Sidebar */
@@ -48,6 +50,7 @@
         }
 
         .sidebar.collapsed .sidebar-brand h1 span,
+        .sidebar.collapsed .sidebar-brand p,
         .sidebar.collapsed .nav-link span,
         .sidebar.collapsed .nav-item .dropdown-toggle::after {
             display: none;
@@ -65,24 +68,60 @@
         .sidebar-brand {
             padding: 1.5rem;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            text-align: center;
             position: relative;
+        }
+
+        .sidebar-brand-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s;
+        }
+
+        .sidebar-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            padding: 5px;
+            background: white;
+            box-shadow: 0 3px 10px rgba(139, 115, 85, 0.15);
+            border: 2px solid var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .sidebar-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .sidebar-brand-text {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
         }
 
         .sidebar-brand h1 {
             font-weight: 700;
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             margin: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s;
+            color: white;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        .sidebar-brand i {
-            margin-right: 10px;
-            font-size: 1.8rem;
-            transition: all 0.3s;
+        .sidebar-brand p {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .toggle-btn {
@@ -113,17 +152,17 @@
         }
 
         .sidebar-nav {
-            padding: 1rem 0;
+            padding: 0.5rem 0;
         }
 
         .nav-item {
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.2rem;
             position: relative;
         }
 
         .nav-link {
             color: rgba(255, 255, 255, 0.85);
-            padding: 0.8rem 1.5rem;
+            padding: 0.6rem 1.5rem;
             display: flex;
             align-items: center;
             transition: all 0.3s;
@@ -153,6 +192,9 @@
             padding: 0;
             min-height: 100vh;
             transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
         }
 
         .main-content.expanded {
@@ -167,6 +209,7 @@
             position: sticky;
             top: 0;
             z-index: 100;
+            flex-shrink: 0;
         }
 
         .header-title {
@@ -182,23 +225,88 @@
             color: var(--primary-color);
         }
 
-        .user-info {
+        .header-actions {
             display: flex;
             align-items: center;
-            margin-right: 1.5rem;
+            gap: 1.5rem;
+        }
+
+        .header-icon-btn {
+            background: none;
+            border: none;
+            position: relative;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            padding: 0.6rem;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-icon-btn:hover {
+            background-color: rgba(139, 115, 85, 0.1);
+            color: var(--primary-color);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background-color: #e53935;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .user-profile:hover {
+            background-color: rgba(139, 115, 85, 0.1);
         }
 
         .user-avatar {
             width: 40px;
             height: 40px;
             border-radius: 50%;
-            background-color: var(--primary-color);
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-brown));
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
-            font-weight: bold;
-            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .user-role {
+            font-size: 0.8rem;
+            color: var(--text-light);
         }
 
         .logout-btn {
@@ -219,15 +327,7 @@
         /* Content Container */
         .content-container {
             padding: 2rem;
-        }
-
-        .page-title {
-            color: var(--dark-brown);
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 3px solid var(--primary-color);
-            display: inline-block;
+            flex: 1;
         }
 
         /* Cards */
@@ -313,125 +413,26 @@
             color: var(--text-dark);
         }
 
-        /* Table */
-        .table {
-            border-radius: 8px;
-            overflow: hidden;
-            border: 1px solid var(--accent-color);
+        /* Section Header */
+        .section-header {
+            background-color: var(--light-bg);
+            border-left: 4px solid var(--primary-color);
+            padding: 0.75rem 1rem;
+            margin: 1.5rem 0 1rem;
+            border-radius: 0 8px 8px 0;
         }
 
-        .table thead {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
-        }
-
-        .table th {
-            border: none;
-            font-weight: 600;
-            padding: 1rem 0.75rem;
-        }
-
-        .table td {
-            padding: 0.75rem;
-            vertical-align: middle;
-            border-color: var(--accent-color);
-        }
-
-        .table tbody tr {
-            transition: background-color 0.2s;
-        }
-
-        .table tbody tr:hover {
-            background-color: rgba(139, 115, 85, 0.05);
-        }
-
-        /* Badges */
-        .badge.bg-primary {
-            background-color: var(--primary-color) !important;
-        }
-
-        .badge.bg-info {
-            background-color: var(--accent-color) !important;
-            color: var(--text-dark);
-        }
-
-        .badge.bg-warning {
-            background-color: var(--warning-color) !important;
-            color: var(--text-dark);
-        }
-
-        .badge.bg-light {
-            background-color: var(--accent-color) !important;
-            color: var(--text-dark);
-        }
-
-        /* Action Buttons */
-        .action-buttons {
-            display: flex;
-            gap: 0.5rem;
-            justify-content: center;
-        }
-
-        /* Search Container */
-        .search-container {
-            background-color: white;
-            padding: 1.5rem;
-            border-radius: 12px;
-            box-shadow: var(--card-shadow);
-            margin-bottom: 1.5rem;
-        }
-
-        /* Pagination */
-        .pagination {
-            justify-content: center;
-            margin-top: 1.5rem;
-        }
-
-        .page-link {
-            color: var(--primary-color);
-            border-color: var(--accent-color);
-        }
-
-        .page-link:hover {
+        .section-header h5 {
+            margin: 0;
             color: var(--dark-brown);
-            background-color: var(--accent-color);
-            border-color: var(--accent-color);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
         }
 
-        .page-item.active .page-link {
-            background-color: var(--primary-color);
-            border-color: var(--primary-color);
-        }
-
-        /* Empty State */
-        .empty-state {
-            text-align: center;
-            padding: 2rem;
-            color: var(--text-light);
-        }
-
-        .empty-state i {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            color: var(--accent-color);
-        }
-
-        /* Form Labels */
-        .form-label {
-            font-weight: 500;
-            margin-bottom: 0.5rem;
-            color: var(--text-dark);
-        }
-
-        .input-hint {
-            font-size: 0.8rem;
-            color: var(--text-light);
-            margin-top: 0.25rem;
-        }
-
-        .invalid-feedback {
-            display: block;
-            color: #d32f2f;
+        .section-header i {
+            margin-right: 8px;
+            color: var(--primary-color);
         }
 
         /* Alert */
@@ -439,12 +440,14 @@
             background-color: rgba(124, 179, 66, 0.1);
             border-color: var(--success-color);
             color: #2E7D32;
+            border-radius: 8px;
         }
 
         .alert-danger {
             background-color: rgba(211, 47, 47, 0.1);
             border-color: #d32f2f;
             color: #c62828;
+            border-radius: 8px;
         }
 
         /* Footer */
@@ -452,7 +455,8 @@
             background-color: var(--dark-brown);
             color: white;
             padding: 1.5rem 0;
-            margin-top: 3rem;
+            margin-top: auto;
+            flex-shrink: 0;
         }
 
         /* Mobile Menu Button */
@@ -465,35 +469,18 @@
             margin-right: 1rem;
         }
 
-        /* Section Header */
-        .section-header {
-            background-color: var(--light-bg);
-            border-left: 4px solid var(--primary-color);
-            padding: 0.75rem 1rem;
-            margin: 1.5rem 0 1rem;
-            border-radius: 0 8px 8px 0;
-        }
-        
-        .section-header h5 {
-            margin: 0;
-            color: var(--dark-brown);
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-        }
-        
-        .section-header i {
-            margin-right: 8px;
-            color: var(--primary-color);
-        }
-
         /* Responsive */
         @media (max-width: 992px) {
             .sidebar {
                 width: 80px;
             }
 
+            .sidebar .sidebar-brand-content {
+                justify-content: center;
+            }
+
             .sidebar .sidebar-brand h1 span,
+            .sidebar .sidebar-brand p,
             .sidebar .nav-link span,
             .sidebar .nav-item .dropdown-toggle::after {
                 display: none;
@@ -511,13 +498,13 @@
             .toggle-btn {
                 display: none;
             }
+
+            .user-info {
+                display: none;
+            }
         }
 
         @media (max-width: 768px) {
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
-
             .sidebar {
                 width: 0;
                 transform: translateX(-100%);
@@ -536,17 +523,12 @@
                 display: block !important;
             }
 
-            .user-info {
+            .header-actions {
+                gap: 0.8rem;
+            }
+
+            .user-name {
                 display: none;
-            }
-
-            .action-buttons {
-                flex-direction: column;
-            }
-
-            .btn-sm {
-                padding: 0.25rem 0.5rem;
-                font-size: 0.875rem;
             }
         }
     </style>
@@ -555,57 +537,62 @@
     <!-- Sidebar -->
     <div class="sidebar" id="sidebar">
         <div class="sidebar-brand">
-            <h1>
-                <i class="fas fa-heartbeat"></i>
-                <span>Sahabat Senja</span>
-            </h1>
+            <div class="sidebar-brand-content">
+                <div class="sidebar-logo">
+                    <img src="{{ asset('images/logo.jpeg') }}" alt="Logo Sahabat Senja">
+                </div>
+                <div class="sidebar-brand-text">
+                    <h1>Sahabat Senja</h1>
+                </div>
+            </div>
             <div class="toggle-btn" id="toggleSidebar">
                 <i class="fas fa-chevron-left"></i>
             </div>
         </div>
+
         <div class="sidebar-nav">
-            <div class="nav-item" style="margin-bottom: 0;">
+            <div class="nav-item">
                 <a href="{{ route('admin.dashboard') }}" class="nav-link">
                     <i class="fas fa-tachometer-alt"></i>
                     <span>Dashboard</span>
                 </a>
             </div>
-            <div class="nav-item" style="margin-bottom: 0;">
-                <a href="{{ route('admin.datalansia.index') }}" class="nav-link">
+            <div class="nav-item">
+                <a href="{{ route('admin.datalansia.index') }}" class="nav-link active">
                     <i class="fas fa-user-friends"></i>
                     <span>Data Lansia</span>
                 </a>
             </div>
-            <div class="nav-item" style="margin-bottom: 0;">
+            <div class="nav-item">
                 <a href="{{ route('admin.dataperawat.index') }}" class="nav-link">
                     <i class="fas fa-user-md"></i>
                     <span>Data Perawat</span>
                 </a>
             </div>
-            <div class="nav-item" style="margin-bottom: 0;">
+            <div class="nav-item">
                 <a href="#" class="nav-link">
-                    <i class="fas fa-money-bill-wave"></i>
-                <span>Laporan Pemasukkan</span>
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <span>Donasi</span>
                 </a>
             </div>
-            <div class="nav-item" style="margin-bottom: 0;">
-                <a href="#" class="nav-link">
-                    <i class="fas fa-receipt me-2"></i>
+            <div class="nav-item">
+                <a href="{{ route('admin.keuangan.laporanpemasukan') }}" class="nav-link">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Laporan Pemasukan</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="{{ route('admin.keuangan.laporanpengeluaran') }}" class="nav-link">
+                    <i class="fas fa-chart-bar"></i>
                     <span>Laporan Pengeluaran</span>
                 </a>
             </div>
-            <div class="nav-item" style="margin-bottom: 0;">
+            <div class="nav-item">
                 <a href="#" class="nav-link">
-                    <i class="fas fa-chart-bar"></i>
+                    <i class="fas fa-chart-pie"></i>
                     <span>Grafik Keseluruhan</span>
                 </a>
             </div>
-            {{-- <div class="nav-item" style="margin-bottom: 0;">
-                <a href="#" class="nav-link">
-                    <i class="fas fa-cog"></i>
-                    <span>Pengaturan</span>
-                </a>
-            </div> --}}
         </div>
     </div>
 
@@ -622,18 +609,27 @@
                 </h1>
             </div>
 
-            <div class="d-flex align-items-center">
-                <div class="user-info">
-                    <div class="user-avatar">N</div>
-                    <div>
-                        <div class="fw-bold">Notifikasi</div>
-                        <small class="text-muted">Profil</small>
+            <div class="header-actions">
+                <button class="header-icon-btn" id="notificationBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+
+                <div class="user-profile" id="userProfile">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-shield"></i>
                     </div>
+                    <div class="user-info">
+                        <div class="user-name">Profil</div>
+                        <div class="user-role">Admin</div>
+                    </div>
+                    <i class="fas fa-chevron-down"></i>
                 </div>
+
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="logout-btn">
-                        <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        <i class="fas fa-sign-out-alt me-2"></i>Keluar
                     </button>
                 </form>
             </div>
@@ -669,8 +665,17 @@
                         <div class="section-header">
                             <h5><i class="fas fa-user-friends"></i> Data Lansia</h5>
                         </div>
-                        
+
                         <div class="row mb-3">
+                            <div class="col-md-3">
+                                <label class="form-label">No. Kamar Lansia</label>
+                                <input type="text" name="no_kamar_lansia" class="form-control"
+                                    value="{{ old('no_kamar_lansia') }}"
+                                    placeholder="Contoh: A-101">
+                                @error('no_kamar_lansia')
+                                <div class="invalid-feedback d-block">{{ $message }}</div>
+                                @enderror
+                            </div>
                             <div class="col-md-4">
                                 <label class="form-label">Nama Lansia</label>
                                 <input type="text" name="nama_lansia" class="form-control" value="{{ old('nama_lansia') }}" required placeholder="Masukkan nama lansia">
@@ -689,6 +694,20 @@
                                 @enderror
                             </div>
                             <div class="col-md-3">
+                                <label class="form-label">Status Lansia</label>
+                                <select name="status_lansia" class="form-control" required>
+                                    <option value="">-- Pilih Status --</option>
+                                    <option value="Stabil" {{ old('status_lansia') == 'Stabil' ? 'selected' : '' }}>Stabil</option>
+                                    <option value="Perlu Di Perhatikan" {{ old('status_lansia') == 'Perlu Di Perhatikan' ? 'selected' : '' }}>Perlu Di Perhatikan</option>
+                                </select>
+                                @error('status_lansia')
+                                <div class="invalid-feedback d-block">{{ $message }}</div>
+                                @enderror
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-3">
                                 <label class="form-label">Tempat Lahir Lansia</label>
                                 <input type="text" name="tempat_lahir_lansia" class="form-control" value="{{ old('tempat_lahir_lansia') }}" placeholder="Kota/Kabupaten">
                                 @error('tempat_lahir_lansia')
@@ -702,9 +721,6 @@
                                 <div class="invalid-feedback d-block">{{ $message }}</div>
                                 @enderror
                             </div>
-                        </div>
-                        
-                        <div class="row mb-3">
                             <div class="col-md-3">
                                 <label class="form-label">Jenis Kelamin Lansia</label>
                                 <select name="jenis_kelamin_lansia" class="form-control" required>
@@ -729,24 +745,24 @@
                                 <div class="invalid-feedback d-block">{{ $message }}</div>
                                 @enderror
                             </div>
-                            <div class="col-md-6">
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-4">
                                 <label class="form-label">Riwayat Penyakit Lansia</label>
                                 <input type="text" name="riwayat_penyakit_lansia" class="form-control" value="{{ old('riwayat_penyakit_lansia') }}" placeholder="Riwayat penyakit yang diderita">
                                 @error('riwayat_penyakit_lansia')
                                 <div class="invalid-feedback d-block">{{ $message }}</div>
                                 @enderror
                             </div>
-                        </div>
-                        
-                        <div class="row mb-3">
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <label class="form-label">Alergi Lansia</label>
                                 <input type="text" name="alergi_lansia" class="form-control" value="{{ old('alergi_lansia') }}" placeholder="Alergi obat/makanan (jika ada)">
                                 @error('alergi_lansia')
                                 <div class="invalid-feedback d-block">{{ $message }}</div>
                                 @enderror
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <label class="form-label">Obat Rutin Lansia</label>
                                 <input type="text" name="obat_rutin_lansia" class="form-control" value="{{ old('obat_rutin_lansia') }}" placeholder="Obat rutin yang dikonsumsi">
                                 @error('obat_rutin_lansia')
@@ -754,12 +770,12 @@
                                 @enderror
                             </div>
                         </div>
-                        
+
                         <!-- Data Anak Section -->
                         <div class="section-header">
                             <h5><i class="fas fa-user"></i> Data Anak</h5>
                         </div>
-                        
+
                         <div class="row mb-3">
                             <div class="col-md-4">
                                 <label class="form-label">Nama Anak</label>
@@ -786,12 +802,12 @@
                                 @enderror
                             </div>
                         </div>
-                        
+
                         <!-- Alamat Section -->
                         <div class="section-header">
                             <h5><i class="fas fa-home"></i> Alamat Lengkap</h5>
                         </div>
-                        
+
                         <div class="row mb-3">
                             <div class="col-md-12">
                                 <label class="form-label">Alamat Lengkap</label>
@@ -818,7 +834,7 @@
         <!-- Footer -->
         <footer class="footer">
             <div class="container text-center">
-                <p class="mb-0">&copy; 2023 Sahabat Senja. Sistem Informasi Layanan Panti Jompo Berbasis Website & Mobile.</p>
+                <p class="mb-0">&copy; 2025 Sahabat Senja. Sistem Informasi Layanan Panti Jompo Berbasis Website & Mobile.</p>
             </div>
         </footer>
     </div>
@@ -838,6 +854,16 @@
         document.getElementById('mobileMenuBtn').addEventListener('click', function() {
             const sidebar = document.getElementById('sidebar');
             sidebar.classList.toggle('show');
+        });
+
+        // Notification button functionality
+        document.getElementById('notificationBtn').addEventListener('click', function() {
+            alert('Fitur notifikasi akan ditampilkan di sini');
+        });
+
+        // User profile dropdown functionality
+        document.getElementById('userProfile').addEventListener('click', function() {
+            alert('Menu profil akan ditampilkan di sini');
         });
 
         // Close sidebar when clicking outside on mobile

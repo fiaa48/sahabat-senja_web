@@ -27,7 +27,7 @@ class Kondisi extends Model
     /**
      * Relasi ke model Datalansia
      */
-    public function lansia()
+        public function lansia()
     {
         return $this->belongsTo(Datalansia::class, 'id_lansia');
     }

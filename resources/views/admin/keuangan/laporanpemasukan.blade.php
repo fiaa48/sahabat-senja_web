@@ -7,90 +7,124 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-    /* ========== Warna Coklat dan Krem ========== */
     :root {
-        --primary-color: #8B4513;      /* Coklat tua */
-        --secondary-color: #A0522D;    /* Coklat sedang */
-        --accent-color: #D2691E;       /* Coklat muda */
-        --dark-bg: #654321;            /* Coklat tua gelap */
-        --light-bg: #fdf6e3;           /* Krem sangat muda */
-        --text-dark: #3E2723;          /* Coklat tua untuk teks */
-        --text-light: #5D4037;         /* Coklat sedang untuk teks */
-        --card-bg: #ffffff;
-        --hover-color: #CD853F;        /* Coklat pale untuk hover */
-        --card-shadow: 0 4px 6px rgba(139, 69, 19, 0.1);
-        --success-color: #228B22;      /* Hijau forest untuk pemasukan */
-        --warning-color: #D2B48C;      /* Tan untuk warning */
-        --border-color: #E8DCC6;       /* Krem medium untuk border */
-        --cream-light: #FFF8DC;        /* Krem terang */
-        --cream-medium: #F5F0E6;       /* Krem medium */
+            --primary-color: #8B7355;
+            --secondary-color: #A67B5B;
+            --accent-color: #D7CCC8;
+            --dark-brown: #5D4037;
+            --light-bg: #FAF3E0;
+            --text-dark: #4E342E;
+            --text-light: #8D6E63;
+            --success-color: #7CB342;
+            --warning-color: #FFB74D;
+            --info-color: #4DB6AC;
+            --card-shadow: 0 4px 6px rgba(139, 115, 85, 0.1);
+            --hover-shadow: 0 8px 15px rgba(139, 115, 85, 0.15);
     }
 
     body {
-        background: linear-gradient(135deg, var(--light-bg) 0%, var(--cream-light) 100%);
+        background: linear-gradient(135deg, var(--light-bg) 0%, #F5E8D0 100%);
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         color: var(--text-dark);
         min-height: 100vh;
+        transition: all 0.3s;
+        display: flex;
+        flex-direction: column;
     }
 
     /* Sidebar */
     .sidebar {
-        background: linear-gradient(180deg, var(--primary-color) 0%, var(--dark-bg) 100%);
+        background: linear-gradient(180deg, var(--primary-color) 0%, var(--dark-brown) 100%);
         color: white;
         width: 280px;
         min-height: 100vh;
         position: fixed;
-        box-shadow: 2px 0 10px rgba(139, 69, 19, 0.3);
+        box-shadow: 2px 0 10px rgba(93, 64, 55, 0.2);
         z-index: 1000;
         transition: all 0.3s;
         left: 0;
     }
-    
+
     .sidebar.collapsed {
         width: 80px;
     }
-    
+
     .sidebar.collapsed .sidebar-brand h1 span,
-    .sidebar.collapsed .nav-link span {
+    .sidebar.collapsed .nav-link span,
+    .sidebar.collapsed .nav-item .dropdown-toggle::after {
         display: none;
     }
-    
+
     .sidebar.collapsed .sidebar-brand i,
     .sidebar.collapsed .nav-link i {
         margin-right: 0;
     }
-    
+
     .sidebar-brand {
         padding: 1.5rem;
         border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-        text-align: center;
         position: relative;
-        background: var(--dark-bg);
     }
-    
+
+    .sidebar-brand-content {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        transition: all 0.3s;
+    }
+
+    .sidebar-logo {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        padding: 5px;
+        background: white;
+        box-shadow: 0 3px 10px rgba(139, 115, 85, 0.15);
+        border: 2px solid var(--accent-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .sidebar-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border-radius: 50%;
+    }
+
+    .sidebar-brand-text {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
     .sidebar-brand h1 {
         font-weight: 700;
         font-size: 1.5rem;
         margin: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: all 0.3s;
+        color: white;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
-    
-    .sidebar-brand i {
-        margin-right: 10px;
-        font-size: 1.8rem;
-        transition: all 0.3s;
-        color: var(--cream-light);
+
+    .sidebar-brand p {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.8)
+        margin: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
-    
+
     .toggle-btn {
         position: absolute;
         right: -12px;
         top: 50%;
         transform: translateY(-50%);
-        background: var(--accent-color);
+        background: var(--primary-color);
         border: 2px solid white;
         border-radius: 50%;
         width: 24px;
@@ -103,41 +137,42 @@
         font-size: 0.8rem;
         transition: all 0.3s;
     }
-    
+
     .toggle-btn:hover {
-        background: var(--secondary-color);
+        background: var(--dark-brown);
     }
-    
+
     .sidebar.collapsed .toggle-btn {
         transform: translateY(-50%) rotate(180deg);
     }
-    
+
     .sidebar-nav {
         padding: 1rem 0;
     }
-    
+
     .nav-item {
-        margin-bottom: 0.5rem;
+        margin-bottom: 0;
         position: relative;
     }
-    
+
     .nav-link {
         color: rgba(255, 255, 255, 0.85);
-        padding: 0.8rem 1.5rem;
+        padding: 0.6rem 1.5rem;
         display: flex;
         align-items: center;
         transition: all 0.3s;
         border-left: 4px solid transparent;
         white-space: nowrap;
         overflow: hidden;
+        text-decoration: none;
     }
-    
+
     .nav-link:hover, .nav-link.active {
-        background-color: rgba(160, 82, 45, 0.3);
+        background-color: rgba(255, 255, 255, 0.1);
         color: white;
         border-left-color: var(--accent-color);
     }
-    
+
     .nav-link i {
         width: 24px;
         margin-right: 12px;
@@ -152,58 +187,125 @@
         padding: 0;
         min-height: 100vh;
         transition: all 0.3s;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
     }
-    
+
     .main-content.expanded {
         margin-left: 80px;
     }
 
     /* Header */
     .top-header {
-        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-        color: white;
+        background-color: white;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
         padding: 1rem 2rem;
         position: sticky;
         top: 0;
         z-index: 100;
-        box-shadow: 0 2px 10px rgba(139, 69, 19, 0.2);
-        border-bottom: 1px solid var(--accent-color);
+        flex-shrink: 0;
     }
-    
+
     .header-title {
         font-weight: 600;
+        color: var(--dark-brown);
         margin: 0;
         display: flex;
         align-items: center;
-        font-size: 1.4rem;
     }
-    
+
     .header-title i {
         margin-right: 10px;
-        color: white;
+        color: var(--primary-color);
     }
-    
-    .user-info {
+
+    .header-actions {
         display: flex;
         align-items: center;
-        margin-right: 1.5rem;
+        gap: 1.5rem;
     }
-    
+
+    .header-icon-btn {
+        background: none;
+        border: none;
+        position: relative;
+        color: var(--text-light);
+        font-size: 1.5rem; /* Diperbesar dari 1.2rem */
+        transition: all 0.3s;
+        padding: 0.6rem; /* Diperbesar dari 0.5rem */
+        border-radius: 50%;
+        width: 48px; /* Diperbesar dari 42px */
+        height: 48px; /* Diperbesar dari 42px */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .header-icon-btn:hover {
+        background-color: rgba(139, 115, 85, 0.1);
+        color: var(--primary-color);
+    }
+
+    .notification-badge {
+        position: absolute;
+        top: 8px; /* Disesuaikan dengan ukuran tombol yang lebih besar */
+        right: 8px; /* Disesuaikan dengan ukuran tombol yang lebih besar */
+        background-color: #e53935;
+        color: white;
+        border-radius: 50%;
+        width: 20px; /* Sedikit lebih besar */
+        height: 20px; /* Sedikit lebih besar */
+        font-size: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .user-profile {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        padding: 0.5rem;
+        border-radius: 8px;
+        transition: all 0.3s;
+        cursor: pointer;
+    }
+
+    .user-profile:hover {
+        background-color: rgba(139, 115, 85, 0.1);
+    }
+
     .user-avatar {
         width: 40px;
         height: 40px;
         border-radius: 50%;
-        background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
+        background: linear-gradient(135deg, var(--primary-color), var(--dark-brown));
         display: flex;
         align-items: center;
         justify-content: center;
         color: white;
-        font-weight: bold;
-        margin-right: 10px;
+        font-size: 1.2rem;
     }
-    
+
+    .user-info {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .user-name {
+        font-weight: 600;
+        color: var(--text-dark);
+        font-size: 0.95rem;
+    }
+
+    .user-role {
+        font-size: 0.8rem;
+        color: var(--text-light);
+    }
+
     .logout-btn {
-        background-color: var(--accent-color);
+        background-color: var(--primary-color);
         border: none;
         color: white;
         padding: 0.5rem 1.5rem;
@@ -211,36 +313,15 @@
         font-weight: 500;
         transition: all 0.3s;
     }
-    
+
     .logout-btn:hover {
-        background-color: var(--secondary-color);
+        background-color: var(--dark-brown);
         transform: translateY(-2px);
     }
 
     /* Container */
     .container {
-        max-width: 1200px;
-        margin-top: 2rem;
-        padding: 0 2rem;
-    }
-
-    /* Tombol tambah */
-    .btn-add {
-        background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
-        border: none;
-        color: white;
-        padding: 12px 24px;
-        border-radius: 8px;
-        transition: 0.3s;
-        font-weight: 500;
-        font-size: 1rem;
-        box-shadow: 0 4px 6px rgba(139, 69, 19, 0.3);
-    }
-
-    .btn-add:hover {
-        background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
-        transform: translateY(-2px);
-        box-shadow: 0 6px 8px rgba(160, 82, 45, 0.4);
+        padding: 2rem;
     }
 
     /* Laporan Section */
@@ -283,39 +364,35 @@
     }
 
     /* Tabel */
-    .table-container {
-        padding: 20px;
-    }
-
     .table {
         border-radius: 8px;
         overflow: hidden;
-        border: 1px solid var(--border-color);
-        margin: 0;
+        border: 1px solid var(--accent-color);
     }
 
-    thead {
-        background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+    .table thead {
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
         color: white;
     }
 
-    th {
-        font-weight: 600;
-        padding: 15px 12px;
+    .table th {
         border: none;
-        font-size: 0.9rem;
+        font-weight: 600;
+        padding: 1rem 0.75rem;
     }
 
-    td {
-        padding: 12px;
+    .table td {
+        padding: 0.75rem;
         vertical-align: middle;
-        border-color: var(--border-color);
-        font-size: 0.9rem;
+        border-color: var(--accent-color);
     }
 
-    .table-hover tbody tr:hover {
-        background-color: rgba(139, 69, 19, 0.05);
-        transition: 0.2s;
+    .table tbody tr {
+        transition: background-color 0.2s;
+    }
+
+    .table tbody tr:hover {
+        background-color: rgba(139, 115, 85, 0.05);
     }
 
     /* Status badges */
@@ -424,10 +501,10 @@
 
     /* Footer */
     .footer {
-        background: linear-gradient(135deg, var(--dark-bg), var(--primary-color));
+        background-color: var(--dark-brown);
         color: white;
         padding: 1.5rem 0;
-        margin-top: 3rem;
+        margin-top: auto;
         text-align: center;
         border-top: 1px solid var(--accent-color);
     }
@@ -437,45 +514,45 @@
         .sidebar {
             width: 80px;
         }
-        
+
         .sidebar .sidebar-brand h1 span,
         .sidebar .nav-link span {
             display: none;
         }
-        
+
         .sidebar .sidebar-brand i,
         .sidebar .nav-link i {
             margin-right: 0;
         }
-        
+
         .main-content {
             margin-left: 80px;
         }
-        
+
         .toggle-btn {
             display: none;
         }
     }
-    
+
     @media (max-width: 768px) {
         .sidebar {
             width: 0;
             transform: translateX(-100%);
         }
-        
+
         .sidebar.show {
             width: 280px;
             transform: translateX(0);
         }
-        
+
         .main-content {
             margin-left: 0;
         }
-        
+
         .mobile-menu-btn {
             display: block !important;
         }
-        
+
         .user-info {
             display: none;
         }
@@ -490,7 +567,7 @@
             padding: 0 1rem;
         }
     }
-    
+
     .mobile-menu-btn {
         display: none;
         background: none;
@@ -505,15 +582,19 @@
     <!-- Sidebar -->
     <div class="sidebar" id="sidebar">
         <div class="sidebar-brand">
-            <h1>
-                <i class="fas fa-heartbeat"></i>
-                <span>Sahabat Senja</span>
-            </h1>
+            <div class="sidebar-brand-content">
+                <div class="sidebar-logo">
+                    <img src="{{ asset('images/logo_sahabatsenja.png') }}" alt="Logo Sahabat Senja">
+                </div>
+                <div class="sidebar-brand-text">
+                    <h1>Sahabat Senja</h1>
+                </div>
+            </div>
             <div class="toggle-btn" id="toggleSidebar">
                 <i class="fas fa-chevron-left"></i>
             </div>
         </div>
-        
+
         <div class="sidebar-nav">
             <div class="nav-item">
                 <a href="{{ route('admin.dashboard') }}" class="nav-link">
@@ -534,13 +615,19 @@
                 </a>
             </div>
             <div class="nav-item">
-                <a href="{{ route('laporan.pemasukan') }}" class="nav-link active">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <span>Donasi</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="{{ route('admin.keuangan.laporanpemasukan') }}" class="nav-link active">
                     <i class="fas fa-chart-line"></i>
                     <span>Laporan Pemasukan</span>
                 </a>
             </div>
             <div class="nav-item">
-                <a href="{{ route('laporan.pengeluaran') }}" class="nav-link">
+                <a href="{{ route('admin.keuangan.laporanpengeluaran') }}" class="nav-link">
                     <i class="fas fa-chart-bar"></i>
                     <span>Laporan Pengeluaran</span>
                 </a>
@@ -563,106 +650,37 @@
                     <i class="fas fa-bars"></i>
                 </button>
                 <h1 class="header-title">
-                    <i class="fas fa-chart-line"></i>Laporan Pemasukan Otomatis
+                    <i class="fas fa-chart-line"></i>Laporan Pemasukan
                 </h1>
             </div>
-            
-            <div class="d-flex align-items-center">
-                <div class="user-info">
-                    <div class="user-avatar">A</div>
-                    <div>
-                        <div class="fw-bold">Admin</div>
-                        <small>Pengelola</small>
+
+            <div class="header-actions">
+                <button class="header-icon-btn" id="notificationBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+
+                <div class="user-profile" id="userProfile">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-shield"></i>
                     </div>
+                    <div class="user-info">
+                        <div class="user-name">Profil</div>
+                        <div class="user-role">Admin</div>
+                    </div>
+                    <i class="fas fa-chevron-down"></i>
                 </div>
+
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="logout-btn">
-                        <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        <i class="fas fa-sign-out-alt me-2"></i>Keluar
                     </button>
                 </form>
             </div>
         </div>
 
         <div class="container">
-            <!-- Info Sistem Otomatis -->
-            <div class="auto-system-info">
-                <h6><i class="fas fa-robot me-2"></i>Sistem Pemasukan Otomatis</h6>
-                <ul>
-                    <li><strong>Iuran Rutin:</strong> Tertagih otomatis setiap tanggal 1 bulan berjalan</li>
-                    <li><strong>Donasi Tetap:</strong> Diproses otomatis sesuai jadwal yang ditentukan</li>
-                    <li><strong>Status "Auto":</strong> Menandakan transaksi yang diproses secara otomatis</li>
-                    <li><strong>Laporan:</strong> Tersedia untuk diunduh setiap akhir bulan</li>
-                </ul>
-            </div>
-
-            <!-- Statistik Pemasukan -->
-            <div class="row mb-4">
-                <div class="col-md-3 mb-3">
-                    <div class="stats-card">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <div>
-                                <div class="stats-value amount-positive">Rp 28.5Jt</div>
-                                <div class="stats-label">Total Pemasukan 2025</div>
-                            </div>
-                            <div class="stats-icon">
-                                <i class="fas fa-wallet"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3 mb-3">
-                    <div class="stats-card">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <div>
-                                <div class="stats-value amount-positive">Rp 8.2Jt</div>
-                                <div class="stats-label">Pemasukan Bulan Ini</div>
-                            </div>
-                            <div class="stats-icon">
-                                <i class="fas fa-calendar-alt"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3 mb-3">
-                    <div class="stats-card">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <div>
-                                <div class="stats-value">18</div>
-                                <div class="stats-label">Donatur Tetap</div>
-                            </div>
-                            <div class="stats-icon">
-                                <i class="fas fa-users"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3 mb-3">
-                    <div class="stats-card">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <div>
-                                <div class="stats-value amount-positive">85%</div>
-                                <div class="stats-label">Transaksi Otomatis</div>
-                            </div>
-                            <div class="stats-icon">
-                                <i class="fas fa-robot"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tombol tambah manual (untuk donasi non-otomatis) -->
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <div>
-                    <h5 class="mb-0">Laporan Pemasukan Per Bulan</h5>
-                    <small class="text-muted">Data otomatis dari sistem iuran dan donasi</small>
-                </div>
-                <button class="btn btn-add">
-                    <i class="fas fa-plus me-2"></i>Tambah Donasi Manual
-                </button>
-            </div>
-
             <!-- Laporan Bulanan Otomatis -->
             <div class="laporan-section">
                 <div class="laporan-header">
@@ -807,8 +825,9 @@
         </div>
 
         <footer class="footer">
-            <p class="mb-0">&copy; 2025 Sahabat Senja — Sistem Informasi Panti Jompo Berbasis Website & Mobile.</p>
-            <small>Sistem Pemasukan Otomatis | Laporan dihasilkan secara real-time</small>
+            <div class="container text-center">
+                <p class="mb-0">&copy; 2025 Sahabat Senja. Sistem Informasi Panti Jompo Berbasis Website & Mobile.</p>
+            </div>
         </footer>
     </div>
 
@@ -818,7 +837,7 @@
         document.getElementById('toggleSidebar').addEventListener('click', function() {
             const sidebar = document.getElementById('sidebar');
             const mainContent = document.getElementById('mainContent');
-            
+
             sidebar.classList.toggle('collapsed');
             mainContent.classList.toggle('expanded');
         });
@@ -833,9 +852,9 @@
         document.addEventListener('click', function(event) {
             const sidebar = document.getElementById('sidebar');
             const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-            
-            if (window.innerWidth <= 768 && 
-                !sidebar.contains(event.target) && 
+
+            if (window.innerWidth <= 768 &&
+                !sidebar.contains(event.target) &&
                 !mobileMenuBtn.contains(event.target) &&
                 sidebar.classList.contains('show')) {
                 sidebar.classList.remove('show');

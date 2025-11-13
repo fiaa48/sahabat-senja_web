@@ -5,22 +5,37 @@ use App\Http\Controllers\Api\AuthMobileController;
 use App\Http\Controllers\Api\DatalansiaController;
 use App\Http\Controllers\Api\KondisiController;
 
-// 🔓 Public routes (tanpa login)
+/*
+|--------------------------------------------------------------------------
+| Public Routes (tanpa login)
+|--------------------------------------------------------------------------
+*/
+
+// 🔓 Auth (tetap bisa diakses publik)
 Route::post('/register', [AuthMobileController::class, 'register']);
 Route::post('/login', [AuthMobileController::class, 'login']);
+Route::post('/login/google', [AuthMobileController::class, 'loginWithGoogle']);
 
-// 🔐 Protected routes (perlu token Sanctum)
-Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/logout', [AuthMobileController::class, 'logout']);
-    Route::get('/user', [AuthMobileController::class, 'user']);
+// 📋 CRUD Data Lansia (tanpa Sanctum)
+Route::apiResource('datalansia', DatalansiaController::class)
+    ->only(['index', 'store', 'show', 'update', 'destroy']);
 
-    // 📄 CRUD Data Lansia (akses oleh perawat/keluarga)
-    Route::get('/datalansia', [DatalansiaController::class, 'index']);        // GET semua data
-    Route::post('/datalansia', [DatalansiaController::class, 'store']);       // POST tambah data
-    Route::get('/datalansia/{id}', [DatalansiaController::class, 'show']);    // GET detail data
-    Route::put('/datalansia/{id}', [DatalansiaController::class, 'update']);  // PUT update data
-    Route::delete('/datalansia/{id}', [DatalansiaController::class, 'destroy']); // DELETE hapus data
+// 📊 Kondisi Lansia (tanpa Sanctum)
+Route::get('/kondisi/{id_lansia}', [KondisiController::class, 'show']);
+Route::post('/kondisi', [KondisiController::class, 'store']);
+Route::get('/kondisi', [KondisiController::class, 'index']);
+Route::get('/kondisi/today/{nama_lansia}/{tanggal}', [KondisiController::class, 'today']);
+Route::get('/kondisi/riwayat/{nama_lansia}', [KondisiController::class, 'riwayatByNama']);
 
-    Route::post('/kondisi', [KondisiController::class, 'store']);
-    Route::get('/kondisi/{id_lansia}', [KondisiController::class, 'show']);
-});
+
+/*
+|--------------------------------------------------------------------------
+| Protected Routes (opsional, nanti bisa diaktifin lagi)
+|--------------------------------------------------------------------------
+|
+| Route::middleware('auth:sanctum')->group(function () {
+|     Route::post('/logout', [AuthMobileController::class, 'logout']);
+|     Route::get('/user', [AuthMobileController::class, 'user']);
+| });
+|
+*/

@@ -11,8 +11,8 @@ return new class extends Migration
         Schema::create('kondisi', function (Blueprint $table) {
             $table->id();
             $table->foreignId('id_lansia')
-                  ->constrained('datalansia')
-                  ->onDelete('cascade');
+                ->constrained('datalansia')
+                ->onDelete('cascade');
             $table->date('tanggal')->default(now());
             $table->string('tekanan_darah', 20);
             $table->unsignedSmallInteger('nadi');

@@ -27,6 +27,8 @@ class Datalansia extends Model
         'alamat_lengkap',
         'no_hp_anak',
         'email_anak',
+        'no_kamar_lansia',
+        'status_lansia',
     ];
 
         public function kondisi()
