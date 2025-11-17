@@ -698,7 +698,7 @@
                                 <select name="status_lansia" class="form-control" required>
                                     <option value="">-- Pilih Status --</option>
                                     <option value="Stabil" {{ old('status_lansia') == 'Stabil' ? 'selected' : '' }}>Stabil</option>
-                                    <option value="Perlu Di Perhatikan" {{ old('status_lansia') == 'Perlu Di Perhatikan' ? 'selected' : '' }}>Perlu Di Perhatikan</option>
+                                    <option value="Perlu Perhatian" {{ old('status_lansia') == 'Perlu Perhatian' ? 'selected' : '' }}>Perlu Perhatian</option>
                                 </select>
                                 @error('status_lansia')
                                 <div class="invalid-feedback d-block">{{ $message }}</div>

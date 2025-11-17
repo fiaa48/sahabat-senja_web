@@ -11,34 +11,61 @@ class KondisiController extends Controller
 {
     // 🔹 Simpan kondisi baru
     public function store(Request $request)
-{
-    $validated = $request->validate([
-        'id_lansia' => 'required|exists:datalansia,id',
-        'tanggal' => 'required|date',
-        'tekanan_darah' => 'nullable|string',
-        'nadi' => 'nullable|string',
-        'nafsu_makan' => 'nullable|string',
-        'status_obat' => 'nullable|string',
-        'catatan' => 'nullable|string',
-        'status' => 'nullable|string',
-    ]);
+    {
+        $validated = $request->validate([
+            'id_lansia' => 'required|exists:datalansia,id',
+            'tanggal' => 'required|date',
+            'tekanan_darah' => 'nullable|string',
+            'nadi' => 'nullable|string',
+            'nafsu_makan' => 'nullable|string',
+            'status_obat' => 'nullable|string',
+            'catatan' => 'nullable|string',
+            'status' => 'nullable|string',
+        ]);
 
-    $kondisi = Kondisi::create($validated);
+        // Simpan kondisi baru
+        $kondisi = Kondisi::create($validated);
 
-    // 🔹 Update status lansia di tabel datalansia
-    $lansia = Datalansia::find($request->id_lansia);
-    if ($lansia) {
-        $lansia->status_lansia = $request->status; // atau nama kolommu
-        $lansia->save();
+        // 🔹 Update status_lansia di tabel datalansia
+        $lansia = Datalansia::find($request->id_lansia);
+        if ($lansia) {
+            $lansia->status_lansia = $request->status ?? $lansia->status_lansia;
+            $lansia->save();
+        }
+
+        return response()->json([
+            'message' => 'Kondisi berhasil disimpan',
+            'data' => $kondisi,
+        ], 201);
     }
 
-    return response()->json([
-        'message' => 'Kondisi berhasil disimpan',
-        'data' => $kondisi
-    ], 201);
-}
+    // 🔹 Ambil semua kondisi (semua lansia)
+    public function index()
+    {
+        // pastikan relasi sudah betul di model Kondisi.php
+        $riwayat = Kondisi::with('lansia:id,nama_lansia')
+            ->orderBy('tanggal', 'desc')
+            ->get();
 
-    // 🔹 Ambil semua kondisi berdasarkan id_lansia
+        $data = $riwayat->map(function ($item) {
+            return [
+                'id' => $item->id,
+                'id_lansia' => $item->id_lansia,
+                'nama_lansia' => $item->lansia->nama_lansia ?? '-', // ✅ ambil dari relasi
+                'tanggal' => $item->tanggal,
+                'tekanan_darah' => $item->tekanan_darah,
+                'nadi' => $item->nadi,
+                'nafsu_makan' => $item->nafsu_makan,
+                'status_obat' => $item->status_obat,
+                'catatan' => $item->catatan,
+                'status' => $item->status,
+            ];
+        });
+
+        return response()->json($data);
+    }
+
+    // 🔹 Ambil semua kondisi berdasarkan id_lansia (riwayat per lansia)
     public function show($id_lansia)
     {
         $lansia = Datalansia::find($id_lansia);
@@ -49,10 +76,25 @@ class KondisiController extends Controller
 
         $riwayat = $lansia->kondisi()->orderBy('tanggal', 'desc')->get();
 
-        return response()->json($riwayat);
+        $data = $riwayat->map(function ($item) use ($lansia) {
+            return [
+                'id' => $item->id,
+                'id_lansia' => $item->id_lansia,
+                'nama_lansia' => $lansia->nama_lansia,
+                'tanggal' => $item->tanggal,
+                'tekanan_darah' => $item->tekanan_darah,
+                'nadi' => $item->nadi,
+                'nafsu_makan' => $item->nafsu_makan,
+                'status_obat' => $item->status_obat,
+                'catatan' => $item->catatan,
+                'status' => $item->status,
+            ];
+        });
+
+        return response()->json($data);
     }
 
-    // 🔹 Tambahan opsional: ambil kondisi terbaru hari ini
+    // 🔹 Ambil kondisi hari tertentu berdasarkan nama lansia & tanggal
     public function today($nama_lansia, $tanggal)
     {
         $lansia = Datalansia::where('nama_lansia', $nama_lansia)->first();
@@ -65,10 +107,25 @@ class KondisiController extends Controller
             ->whereDate('tanggal', $tanggal)
             ->first();
 
-        return response()->json($kondisi);
+        if (!$kondisi) {
+            return response()->json(['message' => 'Belum ada data kondisi untuk tanggal ini'], 404);
+        }
+
+        return response()->json([
+            'id' => $kondisi->id,
+            'id_lansia' => $kondisi->id_lansia,
+            'nama_lansia' => $lansia->nama_lansia,
+            'tanggal' => $kondisi->tanggal,
+            'tekanan_darah' => $kondisi->tekanan_darah,
+            'nadi' => $kondisi->nadi,
+            'nafsu_makan' => $kondisi->nafsu_makan,
+            'status_obat' => $kondisi->status_obat,
+            'catatan' => $kondisi->catatan,
+            'status' => $kondisi->status,
+        ]);
     }
 
-    // 🔹 Tambahan opsional: ambil riwayat berdasarkan nama
+    // 🔹 Ambil semua riwayat kondisi berdasarkan nama lansia
     public function riwayatByNama($nama_lansia)
     {
         $lansia = Datalansia::where('nama_lansia', $nama_lansia)->first();
@@ -81,15 +138,21 @@ class KondisiController extends Controller
             ->orderBy('tanggal', 'desc')
             ->get();
 
-        return response()->json($riwayat);
-    }
-    // Ambil semua kondisi + nama lansia
-public function index()
-{
-    $riwayat = Kondisi::with('lansia') // pastikan model Kondisi punya relasi lansia()
-        ->orderBy('tanggal', 'desc')
-        ->get();
+        $data = $riwayat->map(function ($item) use ($lansia) {
+            return [
+                'id' => $item->id,
+                'id_lansia' => $item->id_lansia,
+                'nama_lansia' => $lansia->nama_lansia,
+                'tanggal' => $item->tanggal,
+                'tekanan_darah' => $item->tekanan_darah,
+                'nadi' => $item->nadi,
+                'nafsu_makan' => $item->nafsu_makan,
+                'status_obat' => $item->status_obat,
+                'catatan' => $item->catatan,
+                'status' => $item->status,
+            ];
+        });
 
-    return response()->json($riwayat);
-}
+        return response()->json($data);
+    }
 }

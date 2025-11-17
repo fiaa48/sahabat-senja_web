@@ -48,36 +48,36 @@
         .sidebar.collapsed {
             width: 80px;
         }
-        
+
         .sidebar.collapsed .sidebar-brand h1 span,
         .sidebar.collapsed .sidebar-brand p,
         .sidebar.collapsed .nav-link span,
         .sidebar.collapsed .nav-item .dropdown-toggle::after {
             display: none;
         }
-        
+
         .sidebar.collapsed .sidebar-brand i,
         .sidebar.collapsed .nav-link i {
             margin-right: 0;
         }
-        
+
         .sidebar.collapsed .dropdown-menu {
             display: none !important;
         }
-        
+
         .sidebar-brand {
             padding: 1.5rem;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             position: relative;
         }
-        
+
         .sidebar-brand-content {
             display: flex;
             align-items: center;
             gap: 1rem;
             transition: all 0.3s;
         }
-        
+
         .sidebar-logo {
             width: 50px;
             height: 50px;
@@ -91,20 +91,20 @@
             justify-content: center;
             flex-shrink: 0;
         }
-        
+
         .sidebar-logo img {
             width: 100%;
             height: 100%;
             object-fit: contain;
             border-radius: 50%;
         }
-        
+
         .sidebar-brand-text {
             display: flex;
             flex-direction: column;
             overflow: hidden;
         }
-        
+
         .sidebar-brand h1 {
             font-weight: 700;
             font-size: 1.4rem;
@@ -114,7 +114,7 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
-        
+
         .sidebar-brand p {
             font-size: 0.8rem;
             color: rgba(255, 255, 255, 0.8);
@@ -123,7 +123,7 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
-        
+
         .toggle-btn {
             position: absolute;
             right: -12px;
@@ -142,24 +142,24 @@
             font-size: 0.8rem;
             transition: all 0.3s;
         }
-        
+
         .toggle-btn:hover {
             background: var(--dark-brown);
         }
-        
+
         .sidebar.collapsed .toggle-btn {
             transform: translateY(-50%) rotate(180deg);
         }
-        
+
         .sidebar-nav {
             padding: 0.5rem 0;
         }
-        
+
         .nav-item {
             margin-bottom: 0.2rem;
             position: relative;
         }
-        
+
         .nav-link {
             color: rgba(255, 255, 255, 0.85);
             padding: 0.6rem 1.5rem;
@@ -171,13 +171,13 @@
             overflow: hidden;
             text-decoration: none;
         }
-        
+
         .nav-link:hover, .nav-link.active {
             background-color: rgba(255, 255, 255, 0.1);
             color: white;
             border-left-color: var(--accent-color);
         }
-        
+
         .nav-link i {
             width: 24px;
             margin-right: 12px;
@@ -230,7 +230,7 @@
             align-items: center;
             gap: 1.5rem;
         }
-        
+
         .header-icon-btn {
             background: none;
             border: none;
@@ -246,12 +246,12 @@
             align-items: center;
             justify-content: center;
         }
-        
+
         .header-icon-btn:hover {
             background-color: rgba(139, 115, 85, 0.1);
             color: var(--primary-color);
         }
-        
+
         .notification-badge {
             position: absolute;
             top: 8px;
@@ -266,7 +266,7 @@
             align-items: center;
             justify-content: center;
         }
-        
+
         .user-profile {
             display: flex;
             align-items: center;
@@ -276,11 +276,11 @@
             transition: all 0.3s;
             cursor: pointer;
         }
-        
+
         .user-profile:hover {
             background-color: rgba(139, 115, 85, 0.1);
         }
-        
+
         .user-avatar {
             width: 40px;
             height: 40px;
@@ -292,18 +292,18 @@
             color: white;
             font-size: 1.2rem;
         }
-        
+
         .user-info {
             display: flex;
             flex-direction: column;
         }
-        
+
         .user-name {
             font-weight: 600;
             color: var(--text-dark);
             font-size: 0.95rem;
         }
-        
+
         .user-role {
             font-size: 0.8rem;
             color: var(--text-light);
@@ -421,7 +421,7 @@
             margin: 1.5rem 0 1rem;
             border-radius: 0 8px 8px 0;
         }
-        
+
         .section-header h5 {
             margin: 0;
             color: var(--dark-brown);
@@ -429,7 +429,7 @@
             display: flex;
             align-items: center;
         }
-        
+
         .section-header i {
             margin-right: 8px;
             color: var(--primary-color);
@@ -474,31 +474,31 @@
             .sidebar {
                 width: 80px;
             }
-            
+
             .sidebar .sidebar-brand-content {
                 justify-content: center;
             }
-            
+
             .sidebar .sidebar-brand h1 span,
             .sidebar .sidebar-brand p,
             .sidebar .nav-link span,
             .sidebar .nav-item .dropdown-toggle::after {
                 display: none;
             }
-            
+
             .sidebar .sidebar-brand i,
             .sidebar .nav-link i {
                 margin-right: 0;
             }
-            
+
             .main-content {
                 margin-left: 80px;
             }
-            
+
             .toggle-btn {
                 display: none;
             }
-            
+
             .user-info {
                 display: none;
             }
@@ -509,24 +509,24 @@
                 width: 0;
                 transform: translateX(-100%);
             }
-            
+
             .sidebar.show {
                 width: 280px;
                 transform: translateX(0);
             }
-            
+
             .main-content {
                 margin-left: 0;
             }
-            
+
             .mobile-menu-btn {
                 display: block !important;
             }
-            
+
             .header-actions {
                 gap: 0.8rem;
             }
-            
+
             .user-name {
                 display: none;
             }
@@ -549,7 +549,7 @@
                 <i class="fas fa-chevron-left"></i>
             </div>
         </div>
-        
+
         <div class="sidebar-nav">
             <div class="nav-item">
                 <a href="{{ route('admin.dashboard') }}" class="nav-link">
@@ -608,13 +608,13 @@
                     <i class="fas fa-edit"></i>Edit Data Lansia
                 </h1>
             </div>
-            
+
             <div class="header-actions">
                 <button class="header-icon-btn" id="notificationBtn">
                     <i class="fas fa-bell"></i>
                     <span class="notification-badge">3</span>
                 </button>
-                
+
                 <div class="user-profile" id="userProfile">
                     <div class="user-avatar">
                         <i class="fas fa-user-shield"></i>
@@ -625,7 +625,7 @@
                     </div>
                     <i class="fas fa-chevron-down"></i>
                 </div>
-                
+
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="logout-btn">
@@ -665,12 +665,12 @@
                         <div class="section-header">
                             <h5><i class="fas fa-user-friends"></i> Data Lansia</h5>
                         </div>
-                        
+
                         <div class="row mb-3">
                             <div class="col-md-3">
                                 <label class="form-label">No. Kamar Lansia</label>
-                                <input type="text" name="no_kamar_lansia" class="form-control" 
-                                    value="{{ old('no_kamar_lansia', $datalansia->no_kamar_lansia) }}" 
+                                <input type="text" name="no_kamar_lansia" class="form-control"
+                                    value="{{ old('no_kamar_lansia', $datalansia->no_kamar_lansia) }}"
                                     placeholder="Contoh: A-101">
                                 @error('no_kamar_lansia')
                                 <div class="invalid-feedback d-block">{{ $message }}</div>
@@ -698,14 +698,14 @@
                                 <select name="status_lansia" class="form-control" required>
                                     <option value="">-- Pilih Status --</option>
                                     <option value="Stabil" {{ old('status_lansia', $datalansia->status_lansia) == 'Stabil' ? 'selected' : '' }}>Stabil</option>
-                                    <option value="Perlu Di Perhatikan" {{ old('status_lansia', $datalansia->status_lansia) == 'Perlu Di Perhatikan' ? 'selected' : '' }}>Perlu Di Perhatikan</option>
+                                    <option value="Perlu Perhatian" {{ old('status_lansia', $datalansia->status_lansia) == 'Perlu Perhatian' ? 'selected' : '' }}>Perlu Perhatian</option>
                                 </select>
                                 @error('status_lansia')
                                 <div class="invalid-feedback d-block">{{ $message }}</div>
                                 @enderror
                             </div>
                         </div>
-                        
+
                         <div class="row mb-3">
                             <div class="col-md-3">
                                 <label class="form-label">Tempat Lahir Lansia</label>
@@ -746,7 +746,7 @@
                                 @enderror
                             </div>
                         </div>
-                        
+
                         <div class="row mb-3">
                             <div class="col-md-4">
                                 <label class="form-label">Riwayat Penyakit Lansia</label>
@@ -770,12 +770,12 @@
                                 @enderror
                             </div>
                         </div>
-                        
+
                         <!-- Data Anak Section -->
                         <div class="section-header">
                             <h5><i class="fas fa-user"></i> Data Anak</h5>
                         </div>
-                        
+
                         <div class="row mb-3">
                             <div class="col-md-4">
                                 <label class="form-label">Nama Anak</label>
@@ -802,12 +802,12 @@
                                 @enderror
                             </div>
                         </div>
-                        
+
                         <!-- Alamat Section -->
                         <div class="section-header">
                             <h5><i class="fas fa-home"></i> Alamat Lengkap</h5>
                         </div>
-                        
+
                         <div class="row mb-3">
                             <div class="col-md-12">
                                 <label class="form-label">Alamat Lengkap</label>

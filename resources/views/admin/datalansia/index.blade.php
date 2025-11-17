@@ -974,9 +974,9 @@
                                             <span class="badge bg-success text-white p-2">
                                                 <i class="fas fa-heartbeat me-1"></i>Stabil
                                             </span>
-                                            @elseif($lansia->status_lansia == 'Perlu Di Perhatikan')
+                                            @elseif($lansia->status_lansia == 'Perlu Perhatian')
                                             <span class="badge bg-warning text-dark p-2">
-                                                <i class="fas fa-exclamation-triangle me-1"></i>Perlu Di Perhatikan
+                                                <i class="fas fa-exclamation-triangle me-1"></i>Perlu Perhatian
                                             </span>
                                             @else
                                             <span class="text-muted">-</span>

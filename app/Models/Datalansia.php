@@ -29,10 +29,22 @@ class Datalansia extends Model
         'email_anak',
         'no_kamar_lansia',
         'status_lansia',
+        'id_keluarga',
     ];
 
-        public function kondisi()
+    /**
+     * 🔗 Relasi ke model Kondisi (1 lansia memiliki banyak kondisi)
+     */
+    public function kondisi()
     {
         return $this->hasMany(Kondisi::class, 'id_lansia');
+    }
+
+    /**
+     * 🔗 Relasi ke model Keluarga (setiap lansia dimiliki satu keluarga)
+     */
+    public function keluarga()
+    {
+        return $this->belongsTo(Keluarga::class, 'id_keluarga');
     }
 }

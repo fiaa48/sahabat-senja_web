@@ -17,8 +17,8 @@ class DatalansiaController extends Controller
 
     // ➕ Tambah data lansia baru
     public function store(Request $request)
-    {   
-        try{
+    {
+        try {
             $validated = $request->validate([
                 'nama_lansia' => 'required|string|max:255',
                 'umur_lansia' => 'nullable|integer',
@@ -35,31 +35,31 @@ class DatalansiaController extends Controller
                 'email_anak' => 'nullable|email|max:255',
                 'no_kamar_lansia' => 'nullable|string|max:50',
                 'status_lansia' => 'nullable|string|max:50',
+                'id_keluarga' => 'nullable|integer',
             ]);
 
             $data = Datalansia::create($validated);
-            return response()->json([
-                'message' => 'Data lansia berhasil ditambahkan',
-                'data' => $data
-            ], 201);
 
-                } catch (\Exception $e) {
+            return response()->json([
+                'success' => true,
+                'message' => '✅ Data lansia berhasil ditambahkan',
+                'data' => $data,
+            ], 201);
+        } catch (\Exception $e) {
             return response()->json([
                 'success' => false,
-                'message' => 'Terjadi kesalahan saat menambahkan data',
-                'error' => $e->getMessage()
+                'message' => '❌ Gagal menambahkan data lansia',
+                'error' => $e->getMessage(),
             ], 500);
         }
     }
 
-    // 🔍 Lihat detail data lansia berdasarkan ID
+    // 🔍 Ambil data lansia berdasarkan ID
     public function show($id)
     {
         $data = Datalansia::find($id);
-        if (!$data) {
-            return response()->json(['message' => 'Data lansia tidak ditemukan'], 404);
-        }
-        return response()->json($data, 200);
+        return $data ? response()->json($data, 200)
+                     : response()->json(['message' => 'Data tidak ditemukan'], 404);
     }
 
     // ✏️ Update data lansia
@@ -67,7 +67,7 @@ class DatalansiaController extends Controller
     {
         $data = Datalansia::find($id);
         if (!$data) {
-            return response()->json(['message' => 'Data lansia tidak ditemukan'], 404);
+            return response()->json(['message' => 'Data tidak ditemukan'], 404);
         }
 
         $validated = $request->validate([
@@ -86,24 +86,38 @@ class DatalansiaController extends Controller
             'email_anak' => 'nullable|email|max:255',
             'no_kamar_lansia' => 'nullable|string|max:50',
             'status_lansia' => 'nullable|string|max:50',
+            'id_keluarga' => 'nullable|integer',
         ]);
 
         $data->update($validated);
-        return response()->json([
-            'message' => 'Data lansia berhasil diperbarui',
-            'data' => $data
-        ], 200);
+        return response()->json(['success' => true, 'data' => $data], 200);
     }
 
     // 🗑️ Hapus data lansia
     public function destroy($id)
     {
         $data = Datalansia::find($id);
-        if (!$data) {
-            return response()->json(['message' => 'Data lansia tidak ditemukan'], 404);
-        }
+        if (!$data) return response()->json(['message' => 'Data tidak ditemukan'], 404);
 
         $data->delete();
-        return response()->json(['message' => 'Data lansia berhasil dihapus'], 200);
+        return response()->json(['message' => '✅ Data lansia berhasil dihapus'], 200);
+    }
+
+    // 👨‍👩‍👧 Berdasarkan nama anak (fallback untuk keluarga)
+    public function getByAnak($nama_anak)
+    {
+        $data = Datalansia::where('nama_anak', $nama_anak)->get();
+        return $data->isEmpty()
+            ? response()->json(['message' => 'Tidak ada data untuk anak ini'], 404)
+            : response()->json($data, 200);
+    }
+
+    // Berdasarkan ID keluarga (utama)
+    public function getByKeluarga($id_keluarga)
+    {
+        $data = Datalansia::where('id_keluarga', $id_keluarga)->get();
+        return $data->isEmpty()
+            ? response()->json(['message' => 'Tidak ada data lansia untuk keluarga ini'], 404)
+            : response()->json($data, 200);
     }
 }
