@@ -601,7 +601,7 @@
         <div class="sidebar-brand">
             <div class="sidebar-brand-content">
                 <div class="sidebar-logo">
-                    <img src="{{ asset('images/logo.jpeg') }}" alt="Logo Sahabat Senja">
+                    <img src="{{ asset('images/logo_sahabatsenja.png') }}" alt="Logo Sahabat Senja">
                 </div>
                 <div class="sidebar-brand-text">
                     <h1>Sahabat Senja</h1>
@@ -650,7 +650,7 @@
                 </a>
             </div>
             <div class="nav-item" style="margin-bottom: 0;">
-                <a href="#" class="nav-link">
+                <a href="{{ route('admin.keuangan.grafikkeseluruhan') }}" class="nav-link">
                     <i class="fas fa-chart-pie"></i>
                     <span>Grafik Keseluruhan</span>
                 </a>

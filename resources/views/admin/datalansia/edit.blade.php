@@ -539,7 +539,7 @@
         <div class="sidebar-brand">
             <div class="sidebar-brand-content">
                 <div class="sidebar-logo">
-                    <img src="{{ asset('images/logo.jpeg') }}" alt="Logo Sahabat Senja">
+                    <img src="{{ asset('images/logo_sahabatsenja.png') }}" alt="Logo Sahabat Senja">
                 </div>
                 <div class="sidebar-brand-text">
                     <h1>Sahabat Senja</h1>
@@ -588,7 +588,7 @@
                 </a>
             </div>
             <div class="nav-item">
-                <a href="#" class="nav-link">
+                <a href="{{ route('admin.keuangan.grafikkeseluruhan') }}" class="nav-link">
                     <i class="fas fa-chart-pie"></i>
                     <span>Grafik Keseluruhan</span>
                 </a>
@@ -699,6 +699,7 @@
                                     <option value="">-- Pilih Status --</option>
                                     <option value="Stabil" {{ old('status_lansia', $datalansia->status_lansia) == 'Stabil' ? 'selected' : '' }}>Stabil</option>
                                     <option value="Perlu Perhatian" {{ old('status_lansia', $datalansia->status_lansia) == 'Perlu Perhatian' ? 'selected' : '' }}>Perlu Perhatian</option>
+                                    <option value="Perlu Di Perhatikan" {{ old('status_lansia', $datalansia->status_lansia) == 'Perlu Di Perhatikan' ? 'selected' : '' }}>Perlu Di Perhatikan</option>
                                 </select>
                                 @error('status_lansia')
                                 <div class="invalid-feedback d-block">{{ $message }}</div>

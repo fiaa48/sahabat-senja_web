@@ -796,7 +796,7 @@
                 </a>
             </div>
             <div class="nav-item">
-                <a href="#" class="nav-link">
+                <a href="{{ route('admin.keuangan.grafikkeseluruhan') }}" class="nav-link">
                     <i class="fas fa-chart-pie"></i>
                     <span>Grafik Keseluruhan</span>
                 </a>

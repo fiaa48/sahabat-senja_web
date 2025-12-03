@@ -232,14 +232,14 @@
         <div class="row g-0">
             <!-- Bagian Kiri dengan Gambar Lansia Full Rectangle -->
             <div class="col-lg-6 login-left">
-                <img src="{{ asset('images/login_gambar.jpg') }}" alt="Lansia">
+                <img src="{{ asset('images/lansia.png') }}" alt="Lansia">
             </div>
 
             <!-- Bagian Kanan dengan Form Login -->
             <div class="col-lg-6 login-right">
                 <div class="login-card">
                     <div class="login-header">
-                        <img src="{{ asset('images/logo.jpeg') }}" alt="Logo Sahabat Senja">
+                        <img src="{{ asset('images/logo_sahabatsenja.png') }}" alt="Logo Sahabat Senja">
                         <h1>Sahabat Senja</h1>
                         <p>Web Admin</p>
                     </div>

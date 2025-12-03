@@ -3,23 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laporan Pemasukan - Sahabat Senja</title>
+    <title>Laporan Pengeluaran - Sahabat Senja</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+
     :root {
-            --primary-color: #8B7355;
-            --secondary-color: #A67B5B;
-            --accent-color: #D7CCC8;
-            --dark-brown: #5D4037;
-            --light-bg: #FAF3E0;
-            --text-dark: #4E342E;
-            --text-light: #8D6E63;
-            --success-color: #7CB342;
-            --warning-color: #FFB74D;
-            --info-color: #4DB6AC;
-            --card-shadow: 0 4px 6px rgba(139, 115, 85, 0.1);
-            --hover-shadow: 0 8px 15px rgba(139, 115, 85, 0.15);
+        --primary-color: #8B7355;
+        --secondary-color: #A67B5B;
+        --accent-color: #D7CCC8;
+        --dark-brown: #5D4037;
+        --light-bg: #FAF3E0;
+        --text-dark: #4E342E;
+        --text-light: #8D6E63;
+        --success-color: #7CB342;
+        --warning-color: #FFB74D;
+        --info-color: #4DB6AC;
+        --card-shadow: 0 4px 6px rgba(139, 115, 85, 0.1);
+        --hover-shadow: 0 8px 15px rgba(139, 115, 85, 0.15);
     }
 
     body {
@@ -124,7 +125,7 @@
         right: -12px;
         top: 50%;
         transform: translateY(-50%);
-        background: var(--primary-color);
+        background: var(--accent-color);
         border: 2px solid white;
         border-radius: 50%;
         width: 24px;
@@ -324,6 +325,25 @@
         padding: 2rem;
     }
 
+    /* Tombol tambah */
+    .btn-add {
+        background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
+        border: none;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 8px;
+        transition: 0.3s;
+        font-weight: 500;
+        font-size: 1rem;
+        box-shadow: 0 4px 6px rgba(139, 69, 19, 0.3);
+    }
+
+    .btn-add:hover {
+        background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+        transform: translateY(-2px);
+        box-shadow: 0 6px 8px rgba(160, 82, 45, 0.4);
+    }
+
     /* Laporan Section */
     .laporan-section {
         background: var(--card-bg);
@@ -334,7 +354,7 @@
         transition: all 0.3s ease;
         border: 1px solid var(--border-color);
         overflow: hidden;
-        border-left: 4px solid var(--success-color);
+        border-left: 4px solid var(--accent-color);
     }
 
     .laporan-section:hover {
@@ -361,6 +381,21 @@
     .laporan-header h4 i {
         margin-right: 10px;
         color: white;
+    }
+
+    .btn-edit {
+        background: linear-gradient(135deg, var(--warning-color), #B8860B);
+        border: none;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 6px;
+        transition: 0.3s;
+        font-weight: 500;
+    }
+
+    .btn-edit:hover {
+        background: linear-gradient(135deg, #B8860B, var(--warning-color));
+        transform: translateY(-2px);
     }
 
     /* Tabel */
@@ -397,7 +432,7 @@
 
     /* Status badges */
     .badge-success {
-        background: linear-gradient(135deg, var(--success-color), #32CD32);
+        background: linear-gradient(135deg, var(--success-color), #6B8E23);
         color: white;
         padding: 6px 12px;
         border-radius: 20px;
@@ -407,15 +442,6 @@
 
     .badge-warning {
         background: linear-gradient(135deg, var(--warning-color), #CD853F);
-        color: white;
-        padding: 6px 12px;
-        border-radius: 20px;
-        font-size: 0.8rem;
-        font-weight: 500;
-    }
-
-    .badge-auto {
-        background: linear-gradient(135deg, #1E90FF, #4169E1);
         color: white;
         padding: 6px 12px;
         border-radius: 20px;
@@ -434,71 +460,6 @@
         font-weight: 600;
     }
 
-    /* Card Statistik */
-    .stats-card {
-        background: var(--card-bg);
-        border-radius: 10px;
-        padding: 20px;
-        box-shadow: var(--card-shadow);
-        border-left: 4px solid var(--accent-color);
-        transition: all 0.3s ease;
-    }
-
-    .stats-card:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 6px 12px rgba(139, 69, 19, 0.15);
-    }
-
-    .stats-icon {
-        width: 50px;
-        height: 50px;
-        border-radius: 10px;
-        background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: white;
-        font-size: 1.5rem;
-    }
-
-    .stats-value {
-        font-size: 1.8rem;
-        font-weight: 700;
-        color: var(--primary-color);
-        margin: 5px 0;
-    }
-
-    .stats-label {
-        color: var(--text-light);
-        font-size: 0.9rem;
-    }
-
-    /* Sistem Otomatis Info */
-    .auto-system-info {
-        background: linear-gradient(135deg, var(--cream-light), var(--cream-medium));
-        border: 1px solid var(--border-color);
-        border-radius: 10px;
-        padding: 15px;
-        margin-bottom: 20px;
-    }
-
-    .auto-system-info h6 {
-        color: var(--primary-color);
-        font-weight: 600;
-        margin-bottom: 10px;
-    }
-
-    .auto-system-info ul {
-        margin: 0;
-        padding-left: 20px;
-    }
-
-    .auto-system-info li {
-        color: var(--text-light);
-        margin-bottom: 5px;
-        font-size: 0.9rem;
-    }
-
     /* Footer */
     .footer {
         background-color: var(--dark-brown);
@@ -506,7 +467,6 @@
         padding: 1.5rem 0;
         margin-top: auto;
         text-align: center;
-        border-top: 1px solid var(--accent-color);
     }
 
     /* Responsive */
@@ -577,7 +537,6 @@
         margin-right: 1rem;
     }
 </style>
-</head>
 <body>
     <!-- Sidebar -->
     <div class="sidebar" id="sidebar">
@@ -621,19 +580,19 @@
                 </a>
             </div>
             <div class="nav-item">
-                <a href="{{ route('admin.keuangan.laporanpemasukan') }}" class="nav-link active">
+                <a href="{{ route('admin.keuangan.laporanpemasukan') }}" class="nav-link">
                     <i class="fas fa-chart-line"></i>
                     <span>Laporan Pemasukan</span>
                 </a>
             </div>
             <div class="nav-item">
-                <a href="{{ route('admin.keuangan.laporanpengeluaran') }}" class="nav-link">
+                <a href="{{ route('admin.keuangan.laporanpengeluaran') }}" class="nav-link active">
                     <i class="fas fa-chart-bar"></i>
                     <span>Laporan Pengeluaran</span>
                 </a>
             </div>
             <div class="nav-item">
-                <a href="#" class="nav-link">
+                <a href="{{ route('admin.keuangan.grafikkeseluruhan') }}" class="nav-link">
                     <i class="fas fa-chart-pie"></i>
                     <span>Grafik Keseluruhan</span>
                 </a>
@@ -650,7 +609,7 @@
                     <i class="fas fa-bars"></i>
                 </button>
                 <h1 class="header-title">
-                    <i class="fas fa-chart-line"></i>Laporan Pemasukan
+                    <i class="fas fa-chart-bar"></i>Laporan Pengeluaran
                 </h1>
             </div>
 
@@ -681,11 +640,16 @@
         </div>
 
         <div class="container">
-            <!-- Laporan Bulanan Otomatis -->
+            <!-- Tombol tambah laporan -->
+            <div class="d-flex justify-content-end mb-4">
+                <button class="btn btn-add"><i class="fas fa-plus me-2"></i>Tambah Pengeluaran</button>
+            </div>
+
+            <!-- Contoh laporan bulanan -->
+            @foreach (['Juni', 'Juli', 'Agustus'] as $bulan)
             <div class="laporan-section">
                 <div class="laporan-header">
-                    <h4><i class="fas fa-money-bill-wave me-2"></i>Laporan Pemasukan September 2025</h4>
-                    <span class="badge-auto"><i class="fas fa-robot me-1"></i>Dihasilkan Otomatis</span>
+                    <h4><i class="fas fa-money-bill-wave me-2"></i>Laporan Pengeluaran {{ $bulan }} 2025</h4>
                 </div>
 
                 <div class="table-container">
@@ -693,141 +657,52 @@
                         <table class="table table-hover align-middle">
                             <thead>
                                 <tr>
-                                    <th>Tanggal</th>
-                                    <th>Sumber Pemasukan</th>
-                                    <th>Jenis</th>
+                                    <th>Keterangan</th>
+                                    <th>Jenis Pengeluaran</th>
                                     <th>Nominal (Rp)</th>
-                                    <th>Status</th>
-                                    <th>Metode</th>
+                                    <th>Tanggal</th>
+                                    <th>Total Sisa (Rp)</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>01/09/2025</td>
-                                    <td>Iuran Rutin Lansia</td>
-                                    <td>Iuran Bulanan</td>
-                                    <td class="amount-positive">1.250.000</td>
-                                    <td><span class="badge-auto">Auto</span></td>
-                                    <td>Transfer Otomatis</td>
+                                    <td>Pembelian obat dan vitamin</td>
+                                    <td>Kesehatan</td>
+                                    <td class="amount-negative">1.200.000</td>
+                                    <td>03/{{ $bulan }}/2025</td>
+                                    <td class="amount-positive">5.500.000</td>
                                 </tr>
                                 <tr>
-                                    <td>05/09/2025</td>
-                                    <td>PT. Sejahtera Abadi</td>
-                                    <td>Donasi Perusahaan</td>
-                                    <td class="amount-positive">3.000.000</td>
-                                    <td><span class="badge-auto">Auto</span></td>
-                                    <td>Transfer Berjadwal</td>
+                                    <td>Perbaikan fasilitas panti</td>
+                                    <td>Pemeliharaan</td>
+                                    <td class="amount-negative">2.000.000</td>
+                                    <td>12/{{ $bulan }}/2025</td>
+                                    <td class="amount-positive">3.500.000</td>
                                 </tr>
                                 <tr>
-                                    <td>10/09/2025</td>
-                                    <td>Yayasan Peduli Lansia</td>
-                                    <td>Bantuan Rutin</td>
-                                    <td class="amount-positive">2.500.000</td>
-                                    <td><span class="badge-auto">Auto</span></td>
-                                    <td>Transfer Otomatis</td>
+                                    <td>Konsumsi harian lansia</td>
+                                    <td>Kebutuhan Pokok</td>
+                                    <td class="amount-negative">1.500.000</td>
+                                    <td>25/{{ $bulan }}/2025</td>
+                                    <td class="amount-positive">2.000.000</td>
                                 </tr>
                                 <tr>
-                                    <td>15/09/2025</td>
-                                    <td>Donatur Tetap - Bpk. Ahmad</td>
-                                    <td>Donasi Perorangan</td>
-                                    <td class="amount-positive">500.000</td>
-                                    <td><span class="badge-auto">Auto</span></td>
-                                    <td>Auto Debit</td>
-                                </tr>
-                                <tr>
-                                    <td>20/09/2025</td>
-                                    <td>Acara Amal Komunitas</td>
-                                    <td>Donasi Event</td>
-                                    <td class="amount-positive">750.000</td>
-                                    <td><span class="badge-success">Manual</span></td>
-                                    <td>Transfer Manual</td>
+                                    <td>Gaji perawat</td>
+                                    <td>Operasional</td>
+                                    <td class="amount-negative">3.000.000</td>
+                                    <td>28/{{ $bulan }}/2025</td>
+                                    <td class="amount-negative">-1.000.000</td>
                                 </tr>
                             </tbody>
-                            <tfoot>
-                                <tr style="background-color: var(--cream-medium);">
-                                    <td colspan="3" class="fw-bold">Total Pemasukan September 2025:</td>
-                                    <td class="amount-positive fw-bold">8.000.000</td>
-                                    <td colspan="2" class="text-end">
-                                        <small class="text-muted">*Auto: Diproses otomatis oleh sistem</small>
-                                    </td>
-                                </tr>
-                            </tfoot>
                         </table>
                     </div>
                 </div>
             </div>
-
-            <!-- Laporan Bulan Sebelumnya -->
-            <div class="laporan-section">
-                <div class="laporan-header">
-                    <h4><i class="fas fa-money-bill-wave me-2"></i>Laporan Pemasukan Agustus 2025</h4>
-                    <span class="badge-auto"><i class="fas fa-robot me-1"></i>Dihasilkan Otomatis</span>
-                </div>
-
-                <div class="table-container">
-                    <div class="table-responsive">
-                        <table class="table table-hover align-middle">
-                            <thead>
-                                <tr>
-                                    <th>Tanggal</th>
-                                    <th>Sumber Pemasukan</th>
-                                    <th>Jenis</th>
-                                    <th>Nominal (Rp)</th>
-                                    <th>Status</th>
-                                    <th>Metode</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>01/08/2025</td>
-                                    <td>Iuran Rutin Lansia</td>
-                                    <td>Iuran Bulanan</td>
-                                    <td class="amount-positive">1.200.000</td>
-                                    <td><span class="badge-auto">Auto</span></td>
-                                    <td>Transfer Otomatis</td>
-                                </tr>
-                                <tr>
-                                    <td>05/08/2025</td>
-                                    <td>PT. Sejahtera Abadi</td>
-                                    <td>Donasi Perusahaan</td>
-                                    <td class="amount-positive">3.000.000</td>
-                                    <td><span class="badge-auto">Auto</span></td>
-                                    <td>Transfer Berjadwal</td>
-                                </tr>
-                                <tr>
-                                    <td>12/08/2025</td>
-                                    <td>Donasi Masyarakat</td>
-                                    <td>Donasi Umum</td>
-                                    <td class="amount-positive">450.000</td>
-                                    <td><span class="badge-success">Manual</span></td>
-                                    <td>Kas</td>
-                                </tr>
-                                <tr>
-                                    <td>25/08/2025</td>
-                                    <td>Yayasan Peduli Lansia</td>
-                                    <td>Bantuan Rutin</td>
-                                    <td class="amount-positive">2.500.000</td>
-                                    <td><span class="badge-auto">Auto</span></td>
-                                    <td>Transfer Otomatis</td>
-                                </tr>
-                            </tbody>
-                            <tfoot>
-                                <tr style="background-color: var(--cream-medium);">
-                                    <td colspan="3" class="fw-bold">Total Pemasukan Agustus 2025:</td>
-                                    <td class="amount-positive fw-bold">7.150.000</td>
-                                    <td colspan="2"></td>
-                                </tr>
-                            </tfoot>
-                        </table>
-                    </div>
-                </div>
-            </div>
+            @endforeach
         </div>
 
         <footer class="footer">
-            <div class="container text-center">
-                <p class="mb-0">&copy; 2025 Sahabat Senja. Sistem Informasi Panti Jompo Berbasis Website & Mobile.</p>
-            </div>
+            <p class="mb-0">&copy; 2025 Sahabat Senja. Sistem Informasi Panti Jompo Berbasis Website & Mobile.</p>
         </footer>
     </div>
 
@@ -868,12 +743,6 @@
                 sidebar.classList.remove('show');
             }
         });
-
-        // Auto-refresh data setiap 30 detik (simulasi)
-        setInterval(function() {
-            console.log('Memperbarui data pemasukan otomatis...');
-            // Di sini akan ada kode untuk mengambil data terbaru dari server
-        }, 30000);
     </script>
 </body>
 </html>

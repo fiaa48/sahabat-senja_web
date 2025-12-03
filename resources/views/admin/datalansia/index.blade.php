@@ -723,7 +723,7 @@
         <div class="sidebar-brand">
             <div class="sidebar-brand-content">
                 <div class="sidebar-logo">
-                    <img src="{{ asset('images/logo.jpeg') }}" alt="Logo Sahabat Senja">
+                    <img src="{{ asset('images/logo_sahabatsenja.png') }}" alt="Logo Sahabat Senja">
                 </div>
                 <div class="sidebar-brand-text">
                     <h1>Sahabat Senja</h1>
@@ -772,7 +772,7 @@
                 </a>
             </div>
             <div class="nav-item">
-                <a href="#" class="nav-link">
+                <a href="{{ route('admin.keuangan.grafikkeseluruhan') }}" class="nav-link">
                     <i class="fas fa-chart-pie"></i>
                     <span>Grafik Keseluruhan</span>
                 </a>
@@ -977,6 +977,9 @@
                                             @elseif($lansia->status_lansia == 'Perlu Perhatian')
                                             <span class="badge bg-warning text-dark p-2">
                                                 <i class="fas fa-exclamation-triangle me-1"></i>Perlu Perhatian
+                                            @elseif($lansia->status_lansia == 'Perlu Di Perhatikan')
+                                            <span class="badge bg-warning text-dark p-2">
+                                                <i class="fas fa-exclamation-triangle me-1"></i>Perlu Di Perhatikan
                                             </span>
                                             @else
                                             <span class="text-muted">-</span>

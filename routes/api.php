@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\KondisiController;
 use App\Http\Controllers\Api\JadwalAktivitasController;
 
 // Public Routes
+// 🔓 Public routes (tanpa login)
 Route::post('/register', [AuthMobileController::class, 'register']);
 Route::post('/login', [AuthMobileController::class, 'login']);
 Route::post('/login/google', [AuthMobileController::class, 'loginWithGoogle']);
@@ -28,3 +29,22 @@ Route::get('/datalansia/anak/{nama_anak}', [DatalansiaController::class, 'getByA
 Route::get('/jadwal', [JadwalAktivitasController::class, 'index']);
 Route::post('/jadwal', [JadwalAktivitasController::class, 'store']);
 Route::patch('/jadwal/{id}/completed', [JadwalAktivitasController::class, 'updateCompleted']);
+
+// 🔐 Protected routes (perlu token Sanctum)
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/logout', [AuthMobileController::class, 'logout']);
+    Route::get('/user', [AuthMobileController::class, 'user']);
+
+    // 📄 CRUD Data Lansia
+    Route::get('/datalansia', [DatalansiaController::class, 'index']);
+    Route::post('/datalansia', [DatalansiaController::class, 'store']);
+    Route::get('/datalansia/{id}', [DatalansiaController::class, 'show']);
+    Route::put('/datalansia/{id}', [DatalansiaController::class, 'update']);
+    Route::delete('/datalansia/{id}', [DatalansiaController::class, 'destroy']);
+
+    Route::post('/kondisi', [KondisiController::class, 'store']);
+    Route::get('/kondisi/{id_lansia}', [KondisiController::class, 'show']);
+    Route::get('/ping', function () {
+    return response()->json(['message' => 'API Connected']);
+});
+});

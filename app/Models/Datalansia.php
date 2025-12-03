@@ -14,6 +14,7 @@ class Datalansia extends Model
     public $timestamps = true;
 
     protected $fillable = [
+        'no_kamar_lansia',
         'nama_lansia',
         'umur_lansia',
         'tempat_lahir_lansia',
@@ -23,6 +24,7 @@ class Datalansia extends Model
         'riwayat_penyakit_lansia',
         'alergi_lansia',
         'obat_rutin_lansia',
+        'status_lansia',
         'nama_anak',
         'alamat_lengkap',
         'no_hp_anak',

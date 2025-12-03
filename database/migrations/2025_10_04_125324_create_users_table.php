@@ -15,8 +15,7 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->enum('role', ['admin', 'perawat', 'keluarga'])->default('keluarga');
-            $table->string('no_telepon')->nullable();
-            $table->text('alamat')->nullable();
+            
             $table->rememberToken();
             $table->timestamps();
         });
